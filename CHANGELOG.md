@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased]
+
+### Documentation
+- The three routes of the sign-in (`redirect`, `callback`, `to`) are documented as the ones that stay outside the API of the panel, and why: they are steps of a browser sign-in that answer with a redirect. In English, Russian, German and Chinese.
+
 ## [0.3.0] — 2026-10-27
 ### Added
 - **`OidcSignedIn` carries the claims** of the sign-in (`$event->claims`), so a

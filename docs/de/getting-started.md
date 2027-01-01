@@ -15,6 +15,8 @@ Das Plugin registriert sich über Package Discovery und fügt hinzu:
 - die Ressource **System → SSO-Anbieter** und ihre Berechtigung
   `admin.oidc.providers`.
 
+Diese drei Routen sind Schritte einer Anmeldung im Browser, keine Aufrufe der Panel-API: `redirect` antwortet mit einer Weiterleitung zum Provider, `callback` ist die Adresse, an die der Provider den Browser zurückschickt, und `to` ist der eigene Link eines Mandanten: Er merkt sich den Hinweis und führt zur Anmeldeseite. Wenn sie laufen, hat noch niemand eine Sitzung, und jede antwortet mit einer Weiterleitung statt mit JSON, daher bleiben sie außerhalb von `/api/admin` und seiner Referenz. Die Ressource der Provider, die das Paket hinzufügt, gehört wie üblich zum Panel und seiner API.
+
 Welche Panels bedient werden, steht in `admin-oidc.panels` (Standard
 `['admin']`). Für ein zweites Panel (etwa `admin.panels.client`):
 
