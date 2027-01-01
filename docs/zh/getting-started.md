@@ -13,6 +13,8 @@ php artisan migrate
 - 该面板登录页上的"通过……登录"按钮；
 - 资源 **系统 → SSO 提供方** 及其权限 `admin.oidc.providers`。
 
+这三个路由是浏览器登录的步骤，而不是面板 API 的调用：`redirect` 以重定向把浏览器送往提供方，`callback` 是提供方把浏览器送回的地址，`to` 是租户自己的链接：它记住提示并把人带到登录页。它们运行时人还没有会话，并且每个都以重定向而不是 JSON 作答，所以它们留在 `/api/admin` 及其参考文档之外。包添加的提供方资源照常属于面板及其 API。
+
 服务哪些面板由 `admin-oidc.panels` 决定（默认 `['admin']`）。若要服务第二个面板（例如 `admin.panels.client`）：
 
 ```php

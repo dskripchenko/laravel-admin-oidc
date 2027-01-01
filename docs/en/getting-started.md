@@ -15,6 +15,8 @@ The plugin registers through package discovery and adds:
 - the **System → SSO providers** resource and its permission
   `admin.oidc.providers`.
 
+These three routes are steps of a browser sign-in, not calls of the panel API: `redirect` answers with a redirect to the provider, `callback` is the address the provider sends the browser back to, and `to` is a tenant's own link, which remembers the hint and leads to the login page. Nobody has a session yet when they run, and each one answers with a redirect, not with JSON, so they stay outside `/api/admin` and its reference. The providers resource the package adds is part of the panel and its API as usual.
+
 Which panels it serves is `admin-oidc.panels` (by default `['admin']`). For a
 second panel (`admin.panels.client`, say):
 
